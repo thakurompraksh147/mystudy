@@ -1,5 +1,7 @@
 # Dependencies
 node_modules/
+# also ignore worktree symlinks pointing at a node_modules dir
+node_modules
 .npm/
 
 # Build output
