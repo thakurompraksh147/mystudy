@@ -13,11 +13,18 @@ import importRoutes from './routes/import.routes.js'
 import progressRoutes from './routes/progress.routes.js'
 import resourceRoutes from './routes/resource.routes.js'
 import notesRoutes from './routes/notes.routes.js'
+import {
+  resolveBindHost,
+  formatBindUrl,
+  isWildcardHost
+} from './config/bind-host.js'
 
 dotenv.config()
 
 const app = express()
 const PORT = process.env.PORT || 3001
+// Loopback by default; setting MYSTUDY_HOST is the explicit LAN opt-in.
+const HOST = resolveBindHost(process.env)
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url))
 const frontendDist = path.resolve(
@@ -56,8 +63,24 @@ app.use((req, res) => {
   })
 })
 
-app.listen(PORT, () => {
-  console.log(`MyStudy backend running on http://localhost:${PORT}`)
+const server = app.listen(PORT, HOST, () => {
+  // Log what the socket actually bound to, never the requested host, so the
+  // message can't claim "localhost" while listening on every interface.
+  const address = server.address()
+  const boundHost =
+    address && typeof address === 'object' ? address.address : HOST
+  const boundPort =
+    address && typeof address === 'object' ? address.port : PORT
+
+  console.log(`MyStudy backend running on ${formatBindUrl(boundHost, boundPort)}`)
+
+  if (isWildcardHost(boundHost)) {
+    console.warn(
+      'WARNING: MyStudy is listening on all network interfaces. The API has ' +
+        'no authentication, so anyone who can reach this port can scan paths ' +
+        'and download files from this machine.'
+    )
+  }
 })
 
 process.on('SIGINT', () => {
