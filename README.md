@@ -52,6 +52,11 @@ npm run dev
 
 The Vite dev server proxies `/api` to the backend, so no CORS setup is needed.
 
+The backend binds to `127.0.0.1` by default, so the API is only reachable from
+this machine. The API has no authentication, so LAN exposure is opt-in: set
+`MYSTUDY_HOST=0.0.0.0` (see `.env.example`) only when you deliberately want
+other devices on your network to reach it.
+
 ### Other commands
 
 ```bash
