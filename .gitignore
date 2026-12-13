@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+.npm/
+
+# Build output
+dist/
+build/
+out/
+apps/frontend/dist/
+apps/frontend/node_modules/.vite/
+
+# Local SQLite database and WAL files (personal progress data)
+*.db
+*.db-shm
+*.db-wal
+apps/backend/data/
+
+# Local snapshots / manual backups
+backups/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# AAS runtime (local only)
+.aas/

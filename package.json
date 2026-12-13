@@ -1,0 +1,23 @@
+
+{
+  "name": "mystudy",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/frontend",
+    "apps/backend",
+    "apps/desktop"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "npm run dev --workspace=apps/frontend",
+    "dev:backend": "npm run dev --workspace=apps/backend",
+    "dev:desktop": "concurrently -k \"npm run dev\" \"npm run start --workspace=apps/desktop\"",
+    "desktop": "npm run start --workspace=apps/desktop",
+    "test:api": "node scripts/smoke-test.mjs",
+    "build": "npm run build --workspace=apps/frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
